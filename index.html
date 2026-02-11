@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://kit.fontawesome.com/cab62e4741.js" crossorigin="anonymous"></script>
+    <title>Responsive Landing</title>
+    <style>
+        #mobile-menu {
+            transition: all 0.3s ease-in-out;
+            transform-origin: top;
+        }
+
+        .menu-hidden {
+            opacity: 0;
+            transform: scaleY(0);
+            pointer-events: none;
+        }
+
+        .menu-visible {
+            opacity: 1;
+            transform: scaleY(1);
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+    <section class="flex flex-col min-h-screen relative">
+        <header
+            class="sticky top-0 inset-0 z-[100] w-full bg-white/60 backdrop-blur-xl border-b border-white/20 transition-all duration-300"
+            id="navbar">
+            <div class="max-w-[1480px] mx-auto px-6 md:px-12 py-5 flex items-center justify-between">
+
+                <div class="relative group cursor-pointer">
+                    <h1 class="text-[28px] font-bold tracking-tight text-slate-900">Growth</h1>
+                    <div
+                        class="bg-blue-500 rounded-full w-5 h-1.5 absolute top-1 -right-6 -rotate-[30deg] group-hover:rotate-0 transition-transform duration-300">
+                    </div>
+                </div>
+
+                <nav class="hidden md:block">
+                    <ul class="flex items-center gap-10 text-[15px] font-medium text-slate-600">
+                        <li class="cursor-pointer hover:text-[#1570F9] transition-colors">Features</li>
+                        <li class="cursor-pointer hover:text-[#1570F9] transition-colors">About us</li>
+                        <li class="cursor-pointer hover:text-[#1570F9] transition-colors">Blog</li>
+                        <li>
+                            <button
+                                class="bg-[#F5F5F5] text-[#131313] hover:bg-[#4891FF] hover:text-white rounded-xl py-2.5 px-7 cursor-pointer transition-all active:scale-95">
+                                Log in
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+
+                <button id="open-drawer"
+                    class="md:hidden h-11 w-11 flex items-center justify-center bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                    <svg width="22" height="10" viewBox="0 0 20 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line y1="1" x2="20" y2="1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="6" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div id="drawer-overlay"
+            class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[110] hidden opacity-0 transition-opacity duration-300 md:hidden">
+        </div>
+
+        <div id="side-drawer"
+            class="fixed top-0 right-0 h-full w-[300px] bg-white z-[120] translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] shadow-2xl md:hidden">
+            <div class="p-8 flex flex-col h-full">
+                <button id="close-drawer"
+                    class="self-end p-2 bg-slate-50 rounded-full hover:bg-red-50 hover:text-red-500 transition-colors">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+
+                <div class="mt-12 flex flex-col gap-8">
+                    <ul class="flex flex-col gap-4 md:gap-5 md:gap-6 text-xl font-semibold text-slate-800">
+                        <li class="hover:text-blue-600 transition-colors">Features</li>
+                        <li class="hover:text-blue-600 transition-colors">About us</li>
+                        <li class="hover:text-blue-600 transition-colors">Blog</li>
+                    </ul>
+                    <div class="h-[1px] bg-slate-100 w-full"></div>
+                    <button
+                        class="bg-[#F5F5F5] text-[#131313] hover:bg-[#4891FF] hover:text-white rounded-xl py-2.5 px-7 cursor-pointer transition-all active:scale-95">
+                        Log in
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <main class="w-full">
+            <!-- Hero section -->
+            <section class="py-10 flex flex-col items-center sm:items-start px-6 md:px-12 max-w-[1480px] mx-auto">
+                <h1
+                    class="text-[40px] md:text-[64px] font-medium text-[#131316] max-w-[500px] md:max-w-[800px] leading-[1.1] md:leading-[65px] mb-6 text-center sm:text-left">
+                    A powerful solution to grow your startup. Fast!
+                </h1>
+
+                <p class="text-[18px] md:text-[20px] text-[#131316] max-w-[450px] md:max-w-[580px] opacity-90">
+                    Organise, collaborate, and track progress seamlessly with our one-stop-shop startup growth tool.
+                </p>
+
+                <div class="mt-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto z-10">
+
+                    <button
+                        class="w-full sm:w-auto bg-[#4891FF] text-white py-4 px-8 rounded-2xl hover:bg-[#1570F9] transition duration-300 font-medium">
+                        Get started
+                    </button>
+
+                    <button
+                        class="w-full sm:w-auto flex items-center justify-center gap-2.5 py-4 px-8 text-[#131316] bg-[#F5F5F5] hover:bg-[#4891FF] hover:text-white transition duration-300 rounded-2xl font-medium">
+                        <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            class="shrink-0">
+                            <g clip-path="url(#clip0_0_1621)">
+                                <path
+                                    d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z"
+                                    stroke="currentColor" stroke-width="2" stroke-miterlimit="10" />
+                                <path d="M4 21H14" stroke="currentColor" stroke-width="2" stroke-miterlimit="10" />
+                                <path
+                                    d="M9 12C10.6569 12 12 10.6569 12 9C12 7.34315 10.6569 6 9 6C7.34315 6 6 7.34315 6 9C6 10.6569 7.34315 12 9 12Z"
+                                    stroke="currentColor" stroke-width="2" stroke-miterlimit="10" />
+                            </g>
+                            <defs>
+                                <clipPath id="clip0_0_1621">
+                                    <rect width="18" height="22" fill="white" />
+                                </clipPath>
+                            </defs>
+                        </svg>
+                        Book a demo
+                    </button>
+
+                </div>
+
+
+                <!-- bottom  3 cards -->
+                <div
+                    class="flex w-full flex-col lg:flex-row justify-center items-center lg:items-end gap-5 md:gap-6 mt-12 lg:-mt-12 z-0">
+
+                    <!-- card 1 -->
+                    <div
+                        class="h-auto aspect-[20/9] w-1/2 w-full flex flex-row items-center gap-4 sm:gap-8 px-4 py-6 md:px-6 border border-[#dfdee2] rounded-[1.2rem] bg-[#fff] font-['Poppins',sans-serif] shadow-sm">
+
+                        <div class="flex flex-col items-start w-[40%] sm:w-[32%] min-w-[120px] shrink-0">
+                            <h2
+                                class="text-[#131316] font-semibold outline-none leading-[1.1] mb-1.5 text-[18px] md:text-[24px]">
+                                Team <br> Capodopera
+                            </h2>
+                            <p class="text-[#605e6d] font-normal leading-snug text-[10px] md:text-[12px]">
+                                Grow the number of clients and reach the 1000/day sales.
+                            </p>
+
+                            <div class="w-full h-[1px] bg-[#dfdee2] my-4 sm:my-5"></div>
+
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white bg-[#f6fee0] object-cover"
+                                    src="https://i.pravatar.cc/100?u=11" alt="p1">
+                                <img class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white bg-[#daf4fe] object-cover -ml-3"
+                                    src="https://i.pravatar.cc/100?u=12" alt="p2">
+                                <img class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white bg-[#f4f4f6] object-cover -ml-3"
+                                    src="https://i.pravatar.cc/100?u=13" alt="p3">
+                            </div>
+                        </div>
+
+                        <div class="relative flex flex-col justify-center flex-grow gap-3 h-full py-1">
+                            <div class="absolute inset-0 flex justify-between pointer-events-none px-1">
+                                <div class="w-[1px] h-full bg-[#DFDEE2]"></div>
+                                <div class="w-[1.5px] h-full bg-[#131316]"></div>
+                                <div class="w-[1px] h-full bg-[#DFDEE2]"></div>
+                                <div class="w-[1px] h-full bg-[#DFDEE2]"></div>
+                            </div>
+
+                            <div
+                                class="relative z-10 flex items-center gap-2 sm:gap-3 p-2 rounded-xl bg-[#f5f5f5] border border-[#dfdee2]/60 mr-auto shadow-sm w-[85%] max-w-[320px] xl:max-w-[220px]">
+                                <img class="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-white"
+                                    src="https://i.pravatar.cc/100?u=14" alt="user">
+                                <p class="text-[10px] sm:text-[13px] font-semibold text-[#131316] truncate">Research
+                                    pricing</p>
+                            </div>
+
+                            <div
+                                class="relative z-10 flex items-center gap-2 sm:gap-3 p-2 rounded-xl bg-[#f6fee0] border border-[#dfdee2]/60 ml-auto shadow-sm w-[85%] max-w-[320px] xl:max-w-[220px]">
+                                <div class="flex -space-x-2 shrink-0">
+                                    <img class="w-5 h-5 sm:w-7 sm:h-7 rounded-full border border-[#f6fee0]"
+                                        src="https://i.pravatar.cc/100?u=15" alt="user">
+                                    <img class="w-5 h-5 sm:w-7 sm:h-7 rounded-full border border-[#f6fee0]"
+                                        src="https://i.pravatar.cc/100?u=16" alt="user">
+                                </div>
+                                <p class="text-[10px] sm:text-[13px] font-semibold text-[#131316] truncate">Client
+                                    followup</p>
+                            </div>
+
+                            <div
+                                class="relative z-10 flex items-center gap-2 sm:gap-3 p-2 rounded-xl bg-[#daf4fe] border border-[#dfdee2]/60 ml-auto shadow-sm w-[85%] max-w-[320px] xl:max-w-[220px]">
+                                <div class="flex -space-x-2 shrink-0">
+                                    <img class="w-5 h-5 sm:w-7 sm:h-7 rounded-full border border-[#daf4fe]"
+                                        src="https://i.pravatar.cc/100?u=17" alt="user">
+                                    <img class="w-5 h-5 sm:w-7 sm:h-7 rounded-full border border-[#daf4fe]"
+                                        src="https://i.pravatar.cc/100?u=18" alt="user">
+                                </div>
+                                <p class="text-[10px] sm:text-[13px] font-semibold text-[#131316] truncate">Team call
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-row gap-5 md:gap-6 w-full">
+
+                        <!-- card 2 -->
+                        <div
+                            class="w-[50%] md:w-full flex flex-col w-full p-6 border border-[#2d2d30] rounded-[1.2rem] bg-[#0a0a0a] font-['Poppins',sans-serif] shadow-xl ">
+                            <h3 class="text-white text-xl font-semibold mb-4">Sales</h3>
+
+                            <div class="relative flex-grow w-full z-0">
+                                <div class="absolute inset-0 flex justify-between px-2">
+                                    <div class="w-[1px] h-full bg-[#494949] -z-10"></div>
+                                    <div class="w-[1px] h-full bg-[#494949] -z-10"></div>
+                                    <div class="w-[1px] h-full bg-[#ffffff] -z-10"></div>
+                                    <div class="w-[1px] h-full bg-[#494949] -z-10"></div>
+                                    <div class="w-[1px] h-full bg-[#494949] -z-10"></div>
+                                </div>
+
+                                <div class="absolute top-[70px] sm:top-24 left-1/2 -translate-x-1/2 z-30">
+                                    <div class="bg-white text-black px-4 py-2 rounded-lg shadow-lg relative">
+                                        <p class="text-[10px] text-gray-500 font-medium">Jan 16</p>
+                                        <p class="text-[13px] font-bold whitespace-nowrap">$120 / 3 Sales</p>
+                                        <div
+                                            class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white rotate-45">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <svg class="w-full h-full" viewBox="0 0 400 100">
+                                    <path d="M 0 80 Q 100 90, 200 60 T 400 40" fill="none" stroke="#d9f99d"
+                                        stroke-width="4" />
+                                    <path d="M 0 95 Q 100 85, 200 50 T 400 35" fill="none" stroke="#bae6fd"
+                                        stroke-width="4" />
+
+                                    <circle cx="199" cy="50" r="6" fill="black" stroke="white" stroke-width="4" />
+
+                                </svg>
+                            </div>
+                        </div>
+
+
+                        <!-- card 3 -->
+                        <div class="w-[50%] md:w-auto flex flex-col gap-5 md:gap-6 h-full">
+
+                            <div class="relative group overflow-visible rounded-2xl sm:size-[190px] flex items-end">
+
+                                <!-- background panel -->
+                                <div class="absolute inset-x-0 bottom-0 h-[100%] bg-[#F5F5F5] rounded-2xl -z-10"></div>
+
+                                <!-- image -->
+                                <img class="pointer-events-none object-cover w-full aspect-[20/28] rounded-2xl pt-2"
+                                    src="https://i.ibb.co.com/LznqmhVF/image.png" alt="" />
+
+                                <!-- button -->
+                                <button class="h-10 w-10 md:h-12 md:w-12 rounded-full bg-white flex items-center justify-center
+                                           absolute left-1/2 -translate-x-1/2 bottom-4
+                                           shadow-lg
+                                           group-hover:bg-[#4891FF] group-hover:text-white
+                                           transition-colors">
+                                    <svg width="22" height="26" viewBox="0 0 18 22" fill="none"
+                                        class="h-5 w-5 md:h-6 md:w-6" xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M13 10C13 11.0609 12.5786 12.0783 11.8284 12.8284C11.0783 13.5786 10.0609 14 8.99998 14C7.93912 14 6.9217 13.5786 6.17155 12.8284C5.42141 12.0783 4.99998 11.0609 4.99998 10V5C4.99998 3.93913 5.42141 2.92173 6.17155 2.17159C6.9217 1.42144 7.93912 1 8.99998 1C10.0609 1 11.0783 1.42144 11.8284 2.17159C12.5786 2.92173 13 3.93913 13 5V10Z"
+                                            stroke="currentColor" stroke-width="2" />
+                                        <path
+                                            d="M17 10C17 12.1217 16.1571 14.1566 14.6568 15.6569C13.1566 17.1572 11.1217 18 8.99998 18C6.87825 18 4.84345 17.1572 3.34315 15.6569C1.84286 14.1566 0.999985 12.1217 0.999985 10"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                        <path d="M9 18V21" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- BOTTOM CARD (SQUARE) -->
+                            <div class="bg-[#DAF4FE] rounded-2xl text-center aspect-square w-full max-h-[190px] md:max-h-[190px] px-3 py-4 md:p-6
+                                       flex flex-col items-center justify-center">
+
+                                <h1 class="text-base md:text-lg font-semibold text-[#131316]">Team call</h1>
+
+                                <p class="text-[9px] md:text-[10px] text-[#131316] my-2">
+                                    You've been invited to a virtual meeting by Jhon
+                                </p>
+
+                                <h2 class="text-[10px] md:text-[12px] font-semibold text-[#131316] mb-3">
+                                    Jan 17 at 9AM
+                                </h2>
+
+                                <button class="w-full bg-[#4891FF] text-white py-2 rounded-lg
+                                           hover:bg-[#1570F9] transition text-xs md:text-base font-medium">
+                                    Join
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- 2nd section -->
+            <section class="py-28 flex flex-col items-center px-6 md:px-12 bg-[#131316]">
+                <!-- video part -->
+                <div class="flex flex-col items-center">
+                    <h1
+                        class="text-[32px] md:text-[48px] font-medium text-[#fff] max-w-[700px] leading-[1.1] md:leading-[65px] mb-6 text-center">
+                        See how it works and get
+                        started in less than 2 minutes</h1>
+                    <div class="max-w-[850px] h-[480px] w-full rounded-2xl bg-white mt-10 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[#4891FF]/15"></div>
+                        <img src="https://i.ibb.co.com/nMpTnZsC/image.png" class="w-full h-full object-cover" alt="">
+                        <button id="videoBtn"
+                            class="rounded-full bg-white size-20 flex items-center justify-center absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 shadow-lg hover:size-24 transition-all group">
+
+                            <!-- SVG will change dynamically -->
+                            <span id="iconWrapper">
+                                <!-- Play Icon (default) -->
+                                <svg width="19" height="23" viewBox="0 0 19 23" fill="none" class="size-6 group-hover:size-8 transition-all ml-2"
+                                    class="size-6 group-hover:size-8 transition-all" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M1.53399 22.2184C0.868123 22.639 0 22.1605 0 21.3729V1.00158C0 0.214029 0.868124 -0.264455 1.53399 0.156093L17.6613 10.3418C18.2827 10.7342 18.2827 11.6403 17.6613 12.0327L1.53399 22.2184Z"
+                                        fill="currentColor" />
+                                </svg>
+                            </span>
+
+                        </button>
+                    </div>
+
+                    <button
+                        class="w-full sm:w-auto bg-[#4891FF] text-white py-4 px-8 rounded-2xl hover:bg-[#1570F9] transition duration-300 font-medium mt-16">
+                        Get started
+                    </button>
+                </div>
+
+                <!-- divider -->
+                <div class="h-0.5 w-full bg-[#494949] rounded-full max-w-[1320px] mt-24"></div>
+            </section>
+        </main>
+
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
