@@ -51,3 +51,49 @@ videoBtn.addEventListener("click", () => {
 
     isPlaying = !isPlaying;
 });
+
+
+function toggleFAQ(button) {
+    const answer = button.nextElementSibling;
+    const icon = button.querySelector('.icon');
+
+    // Toggle hidden state
+    const isHidden = answer.classList.contains('hidden');
+
+    // Close all others (Optional: comment out if you want multiple open)
+    document.querySelectorAll('.faq-answer').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('.icon').forEach(i => i.textContent = '+');
+
+    if (isHidden) {
+        answer.classList.remove('hidden');
+        icon.textContent = '×';
+    } else {
+        answer.classList.add('hidden');
+        icon.textContent = '+';
+    }
+}
+
+function filterFAQ(category) {
+    const items = document.querySelectorAll('.faq-item');
+    const buttons = document.querySelectorAll('.filter-btn');
+
+    // Update button styles
+    buttons.forEach(btn => {
+        if (btn.dataset.category === category) {
+            btn.classList.add('bg-[#4891FF]', 'text-white');
+            btn.classList.remove('text-[#131316]', 'hover:bg-[#DBE7F9]', 'hover:text-[#131316]');
+        } else {
+            btn.classList.remove('bg-[#4891FF]', 'text-white');
+            btn.classList.add('text-[#131316]', 'hover:bg-[#DBE7F9]', 'hover:text-[#131316]');
+        }
+    });
+
+    // Show / Hide FAQ items
+    items.forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+            item.style.display = 'block';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://kit.fontawesome.com/cab62e4741.js" crossorigin="anonymous"></script>
-    <title>Responsive Landing</title>
+    <title>Growth Landing page</title>
     <style>
         #mobile-menu {
             transition: all 0.3s ease-in-out;
@@ -24,6 +24,27 @@
             transform: scaleY(1);
             pointer-events: auto;
         }
+
+        @keyframes scroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(calc(-50% - 1rem));
+            }
+
+            /* Adjust based on your gap */
+        }
+
+        .animate-scroll {
+            animation: scroll 40s linear infinite;
+        }
+
+        .animate-scroll:hover {
+            animation-play-state: paused;
+            /* Optional: pauses on hover */
+        }
     </style>
 </head>
 
@@ -35,10 +56,10 @@
             id="navbar">
             <div class="max-w-[1480px] mx-auto px-6 md:px-12 py-5 flex items-center justify-between">
 
-                <div class="relative group cursor-pointer">
+                <div class="relative cursor-pointer">
                     <h1 class="text-[28px] font-bold tracking-tight text-slate-900">Growth</h1>
                     <div
-                        class="bg-blue-500 rounded-full w-5 h-1.5 absolute top-1 -right-6 -rotate-[30deg] group-hover:rotate-0 transition-transform duration-300">
+                        class="bg-blue-500 rounded-full w-5 h-1.5 absolute top-1 -right-6 -rotate-[30deg] transition-transform duration-300">
                     </div>
                 </div>
 
@@ -328,7 +349,8 @@
                             <!-- SVG will change dynamically -->
                             <span id="iconWrapper">
                                 <!-- Play Icon (default) -->
-                                <svg width="19" height="23" viewBox="0 0 19 23" fill="none" class="size-6 group-hover:size-8 transition-all ml-2"
+                                <svg width="19" height="23" viewBox="0 0 19 23" fill="none"
+                                    class="size-6 group-hover:size-8 transition-all ml-2"
                                     class="size-6 group-hover:size-8 transition-all" xmlns="http://www.w3.org/2000/svg">
                                     <path
                                         d="M1.53399 22.2184C0.868123 22.639 0 22.1605 0 21.3729V1.00158C0 0.214029 0.868124 -0.264455 1.53399 0.156093L17.6613 10.3418C18.2827 10.7342 18.2827 11.6403 17.6613 12.0327L1.53399 22.2184Z"
@@ -346,13 +368,369 @@
                 </div>
 
                 <!-- divider -->
-                <div class="h-0.5 w-full bg-[#494949] rounded-full max-w-[1320px] mt-24"></div>
+                <div class="max-w-[1480px] w-full flex justify-center px-6 md:px-12 my-24">
+                    <div class="h-0.5 w-full bg-[#494949] rounded-full"></div>
+                </div>
+
+                <!-- review section -->
+                <div class="bg-[#0b0b0b] overflow-hidden max-w-[1480px] w-full px-6 md:px-12 mx-auto mb-12">
+                    <h1
+                        class="text-[32px] md:text-[48px] font-medium text-[#fff] max-w-[700px] leading-[1.1] md:leading-[65px] mb-20">
+                        Don't just take our word for it, see the success stories from businesses just like yours.
+                    </h1>
+
+                    <div class="columns-1 md:columns-2 xl:columns-4 gap-8 space-y-8">
+
+                        <div class="break-inside-avoid bg-white p-8 rounded-2xl flex flex-col justify-between">
+                            <p class="text-black italic text-xl leading-relaxed">
+                                “Our business has seen a significant increase in productivity since we started using the
+                                Growth app.”
+                            </p>
+                            <div class="mt-8">
+                                <h4 class="font-bold text-black">Katherine Smith</h4>
+                                <p class="text-gray-600 text-sm">Capodopera</p>
+                            </div>
+                        </div>
+
+                        <div class="break-inside-avoid bg-white p-8 rounded-2xl flex flex-col justify-between">
+                            <p class="text-black italic text-xl leading-relaxed">
+                                “As a small business owner, it's important to have a tool that can help me keep track of
+                                everything. The Growth app
+                                has been a lifesaver for me, allowing me to manage my contacts, schedule appointments,
+                                and track progress all in one place..”
+                            </p>
+                            <div class="mt-8">
+                                <h4 class="font-bold text-black">Jonathan Lee</h4>
+                                <p class="text-gray-600 text-sm">Red Bolt</p>
+                            </div>
+                        </div>
+
+                        <div class="break-inside-avoid bg-white p-8 rounded-2xl flex flex-col justify-between">
+                            <p class="text-black italic text-xl leading-relaxed">
+                                “The dashboards and reporting feature has provided valuable insights into our
+                                performance and helped us make
+                                data-driven decisions. It's a game changer for us.”
+                            </p>
+                            <div class="mt-8">
+                                <h4 class="font-bold text-black">David Wilson</h4>
+                                <p class="text-gray-600 text-sm">Slide</p>
+                            </div>
+                        </div>
+
+                        <div class="break-inside-avoid bg-white p-8 rounded-2xl flex flex-col justify-between">
+                            <p class="text-black italic text-xl leading-relaxed">
+                                “Our business has seen a significant increase in productivity since we started using the
+                                Growth app”
+                            </p>
+                            <div class="mt-8">
+                                <h4 class="font-bold text-black">Katherine Smith</h4>
+                                <p class="text-gray-600 text-sm">Capodopera</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- pricing section -->
+            <section class="py-20 text-center flex flex-col items-center max-w-[1480px] w-full px-6 md:px-12 mx-auto">
+                <h1
+                    class="text-[32px] md:text-[48px] font-medium text-[#131316] max-w-[700px] leading-[1.1] md:leading-[65px] mb-6">
+                    Pricing</h1>
+                <p class="text-[16px] text-[#131316]">Start free and scale while you grow. No hidden fees. Unlimited
+                    users for free.</p>
+
+                <!-- pricing cards -->
+                <div class="flex md:flex-row flex-col items-center gap-6 my-16 w-full justify-center">
+                    <!-- card 1 -->
+                    <div class="max-w-[400px] h-fit bg-[#FAFAFA] rounded-2xl p-14 text-left">
+                        <h1 class="text-[36px] text-[#131316] font-medium mb-4">Simple</h1>
+                        <p class="text-[16px] text-[#494A4D] mb-8">Keep track of your contacts, gain valuable insights,
+                            analyse live data and performance
+                            metrics.</p>
+                        <h2 class="text-[36px] text-[#131316] font-medium">Free <span class="text-[14px]">* No credit
+                                card required </span>
+                        </h2>
+                        <!-- divider -->
+                        <div class="w-full h-0.5 bg-[#DFDEE2] rounded-full my-8"></div>
+
+                        <!-- features -->
+                        <div class="space-y-4 mb-8">
+                            <p class="flex items-start gap-3 text-[18px] text-[#131316]"><i
+                                    class="fa-solid fa-check mt-1.5"></i> Real-time monitoring</p>
+                            <p class="flex items-start gap-3 text-[18px] text-[#131316]"><i
+                                    class="fa-solid fa-check mt-1.5"></i> Track key performance indicators</p>
+                            <p class="flex items-start gap-3 text-[18px] text-[#131316]"><i
+                                    class="fa-solid fa-check mt-1.5"></i> Schedule appointments</p>
+                            <p class="flex items-start gap-3 text-[18px] text-[#131316]"><i
+                                    class="fa-solid fa-check mt-1.5"></i> Organize, delegate and keep track of tasks</p>
+                        </div>
+
+                        <!-- button -->
+                        <button
+                            class="w-full bg-[#4891FF] text-white py-4 px-8 rounded-2xl hover:bg-[#1570F9] transition duration-300 font-medium">Get
+                            started</button>
+                    </div>
+
+                    <!-- card 2 -->
+                    <div class="max-w-[400px] h-fit bg-[#131316] rounded-2xl p-14 text-left">
+                        <h1 class="text-[36px] text-[#ffffff] font-medium mb-4">Premium</h1>
+                        <p class="text-[16px] text-[#E5E7EB] mb-8">Keep track of your contacts, gain valuable insights,
+                            analyse live data and performance metrics.</p>
+                        <h2 class="text-[36px] text-[#ffffff] font-medium">$49 <span class="text-[14px]">/ month</span>
+                        </h2>
+                        <!-- divider -->
+                        <div class="w-full h-0.5 bg-[#494949] rounded-full my-8"></div>
+
+                        <!-- features -->
+                        <div class="space-y-4 mb-8">
+                            <p class="flex items-start gap-3 text-[18px] text-[#FFFFFF]">Everything from the free plan
+                                plus:</p>
+                            <p class="flex items-start gap-3 text-[18px] text-[#FFFFFF]"><i
+                                    class="fa-solid fa-check mt-1.5"></i> Data-driven decisions</p>
+                            <p class="flex items-start gap-3 text-[18px] text-[#FFFFFF]"><i
+                                    class="fa-solid fa-check mt-1.5"></i> Data visualisation</p>
+                            <p class="flex items-start gap-3 text-[18px] text-[#FFFFFF]"><i
+                                    class="fa-solid fa-check mt-1.5"></i> Schedule appointments</p>
+                            <p class="flex items-start gap-3 text-[18px] text-[#FFFFFF]"><i
+                                    class="fa-solid fa-check mt-1.5"></i> Store and organise contact information</p>
+                            <p class="flex items-start gap-3 text-[18px] text-[#FFFFFF]"><i
+                                    class="fa-solid fa-check mt-1.5"></i> Teal-time communication tools for messaging
+                                and video conferencing</p>
+                        </div>
+
+                        <!-- button -->
+                        <button
+                            class="w-full bg-[#4891FF] text-white py-4 px-8 rounded-2xl hover:bg-[#1570F9] transition duration-300 font-medium">Get
+                            started</button>
+                    </div>
+                </div>
+
+                <p class="text-[16px] text-[#131316]">All prices are in USD and charged per month with applicable taxes
+                    added at checkout.</p>
+                <h3
+                    class="text-[16px] text-[#131316] flex items-center gap-2 font-semibold group cursor-pointer mt-4 hover:text-[#1570F9] transition-colors">
+                    View features
+                    <svg width="13" height="15" viewBox="0 0 13 15" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        class="group-hover:-rotate-90 group-hover:text-[#1570F9] transition-transform">
+                        <path d="M6.43436 5.00694e-07L6.43436 13.1818" stroke="currentColor" stroke-width="2"
+                            stroke-miterlimit="10" />
+                        <path d="M0.707108 7.45312L6.43438 13.1804L12.1617 7.45313" stroke="currentColor"
+                            stroke-width="2" stroke-linejoin="round" />
+                    </svg>
+                </h3>
+            </section>
+
+            <!-- section divider -->
+            <div class="max-w-[1480px] w-full mx-auto flex justify-center px-6 md:px-12 my-24">
+                <div class="h-0.5 w-full bg-[#E9E9EC] rounded-full"></div>
+            </div>
+
+            <!-- FAQ section -->
+            <section class="bg-white py-16 px-6">
+                <div class="max-w-3xl mx-auto font-sans">
+                    <h2 class="text-[48px] font-medium text-center mb-8 text-[#131316] tracking-tight">Frequently asked
+                        questions</h2>
+
+                    <div class="flex justify-center mb-12">
+                        <div class="bg-[#F4F4F6] p-2 rounded-2xl flex gap-2">
+                            <button onclick="filterFAQ('all')"
+                                class="filter-btn px-6 py-3 rounded-xl font-medium transition-all bg-[#4891FF] text-white"
+                                data-category="all">All</button>
+                            <button onclick="filterFAQ('getting-started')"
+                                class="filter-btn px-6 py-3 rounded-xl font-medium transition-all text-[#131316] hover:bg-[#DBE7F9] hover:text-[#131316]"
+                                data-category="getting-started">Getting started</button>
+                            <button onclick="filterFAQ('pricing')"
+                                class="filter-btn px-6 py-3 rounded-xl font-medium transition-all text-[#131316] hover:bg-[#DBE7F9] hover:text-[#131316]"
+                                data-category="pricing">Pricing</button>
+                        </div>
+                    </div>
+
+                    <div id="faq-container">
+
+                        <div class="faq-item py-6 border-b border-[#DFDEE2]" data-category="getting-started">
+                            <button class="flex w-full items-start justify-between text-left group"
+                                onclick="toggleFAQ(this)">
+                                <span class="text-[20px] text-[#131316]">How does the contact management
+                                    feature help me keep track of clients and partners?</span>
+                                <span
+                                    class="ml-6 flex-shrink-0 text-3xl leading-none text-gray-400 group-hover:text-gray-600 transition-transform duration-200 icon">×</span>
+                            </button>
+                            <div class="faq-answer mt-4 pr-12">
+                                <p class="text-[#494A4D] text-[16px] leading-relaxed pr-12">Keep track of your contacts,
+                                    gain valuable insights, analyse live data and performance metrics.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item py-6 border-b border-[#DFDEE2]" data-category="getting-started">
+                            <button class="flex w-full items-start justify-between text-left group"
+                                onclick="toggleFAQ(this)">
+                                <span class="text-[20px] text-[#131316]">Can I customize the dashboards
+                                    and reporting feature to display the metrics that are most important to my
+                                    business?</span>
+                                <span
+                                    class="ml-6 flex-shrink-0 text-3xl leading-none text-gray-400 group-hover:text-gray-600 transition-transform duration-200 icon">+</span>
+                            </button>
+                            <div class="faq-answer hidden mt-4 pr-12">
+                                <p class="text-[#494A4D] text-[16px] leading-relaxed pr-12">Yes, our dashboard is fully
+                                    customizable via a drag-and-drop interface.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item py-6 border-b border-[#DFDEE2]" data-category="getting-started">
+                            <button class="flex w-full items-start justify-between text-left group"
+                                onclick="toggleFAQ(this)">
+                                <span class="text-[20px] text-[#131316]">How does the task management
+                                    feature help me delegate tasks to my team and track progress?</span>
+                                <span
+                                    class="ml-6 flex-shrink-0 text-3xl leading-none text-gray-400 group-hover:text-gray-600 transition-transform duration-200 icon">+</span>
+                            </button>
+                            <div class="faq-answer hidden mt-4 pr-12">
+                                <p class="text-[#494A4D] text-[16px] leading-relaxed pr-12">Assign tasks, set deadlines,
+                                    and
+                                    receive real-time updates on your team's completion status.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item py-6 border-b border-[#DFDEE2]" data-category="getting-started">
+                            <button class="flex w-full items-start justify-between text-left group"
+                                onclick="toggleFAQ(this)">
+                                <span class="text-[20px] text-[#131316]">Can I collaborate with my team
+                                    in real-time using all tools?</span>
+                                <span
+                                    class="ml-6 flex-shrink-0 text-3xl leading-none text-gray-400 group-hover:text-gray-600 transition-transform duration-200 icon">+</span>
+                            </button>
+                            <div class="faq-answer hidden mt-4 pr-12">
+                                <p class="text-[#494A4D] text-[16px] leading-relaxed pr-12">Absolutely. All tools
+                                    include
+                                    multi-user editing and live synchronization.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item py-6 border-b border-[#DFDEE2]" data-category="pricing">
+                            <button class="flex w-full items-start justify-between text-left group"
+                                onclick="toggleFAQ(this)">
+                                <span class="text-[20px] text-[#131316]">Is the app available on all
+                                    devices?</span>
+                                <span
+                                    class="ml-6 flex-shrink-0 text-3xl leading-none text-gray-400 group-hover:text-gray-600 transition-transform duration-200 icon">+</span>
+                            </button>
+                            <div class="faq-answer hidden mt-4 pr-12">
+                                <p class="text-[#494A4D] text-[16px] leading-relaxed pr-12">Yes, we support iOS,
+                                    Android, and
+                                    all modern web browsers.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item py-6 border-b border-[#DFDEE2]" data-category="pricing">
+                            <button class="flex w-full items-start justify-between text-left group"
+                                onclick="toggleFAQ(this)">
+                                <span class="text-[20px] text-[#131316]">How does the app help me stay
+                                    compliant when working with freelancers and contractors?</span>
+                                <span
+                                    class="ml-6 flex-shrink-0 text-3xl leading-none text-gray-400 group-hover:text-gray-600 transition-transform duration-200 icon">+</span>
+                            </button>
+                            <div class="faq-answer hidden mt-4 pr-12">
+                                <p class="text-[#494A4D] text-[16px] leading-relaxed pr-12">We provide automated
+                                    contract
+                                    templates and tax document management to ensure compliance.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
             </section>
         </main>
+
+        <!-- footer -->
+        <footer class="bg-[#131316] py-16 md:py-32">
+            <div class="max-w-[1480px] px-6 md:px-12 w-full mx-auto">
+                <div>
+                    <div class="relative w-fit cursor-pointer">
+                        <h1 class="text-[28px] font-bold tracking-tight text-[#FFFFFF]">Growth</h1>
+                        <div
+                            class="bg-[#4891FF] rounded-full w-5 h-1.5 absolute top-1 -right-6 -rotate-[30deg] transition-transform duration-300">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-12 lg:gap-8">
+
+                        <div class="bg-[#F4F4F6] rounded-2xl p-6 md:p-8 w-full lg:max-w-[400px] mt-10">
+                            <h1 class="text-[#35333C] text-[20px] font-medium mb-2">Subscribe to newsletter</h1>
+                            <p class="text-[#131316] mb-5 lg:pr-12">
+                                Subscribe now to receive tips on how to take your business to the next level.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <input
+                                    class="w-full bg-transparent text-[#605E6D] py-3 px-3 rounded-xl border border-[#BEBDC6] focus:outline-none focus:border-[#4891FF]"
+                                    type="email" placeholder="Enter your email" />
+                                <button
+                                    class="w-full sm:w-auto whitespace-nowrap bg-[#4891FF] text-white py-3 px-6 rounded-xl hover:bg-[#1570F9] transition duration-300 font-medium">
+                                    Subscribe
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-10 md:gap-20 lg:gap-32 mt-10 lg:mt-16">
+                            <div>
+                                <h1 class="text-[#DFDEE2] font-semibold text-lg mb-5">Company</h1>
+                                <ul class="flex flex-col gap-4 text-base md:text-lg text-[#BCC2C3]">
+                                    <li class="hover:text-white cursor-pointer transition">About</li>
+                                    <li class="hover:text-white cursor-pointer transition">Our Process</li>
+                                    <li class="hover:text-white cursor-pointer transition">Join our team</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h1 class="text-[#DFDEE2] font-semibold text-lg mb-5">Resources</h1>
+                                <ul class="flex flex-col gap-4 text-base md:text-lg text-[#BCC2C3]">
+                                    <li class="hover:text-white cursor-pointer transition">News</li>
+                                    <li class="hover:text-white cursor-pointer transition">Research</li>
+                                    <li class="hover:text-white cursor-pointer transition">Recent Projects</li>
+                                </ul>
+                            </div>
+                            <div class="col-span-2 md:col-span-1">
+                                <h1 class="text-[#DFDEE2] font-semibold text-lg mb-5">Contact</h1>
+                                <ul class="flex flex-col gap-4 text-base md:text-lg text-[#BCC2C3]">
+                                    <li class="hover:text-white cursor-pointer transition break-all">hello@growthapp.com
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-row items-center justify-between mt-16 pt-8 border-t border-white/10">
+                        <div class="flex items-center gap-6">
+                            <a href="#" class="hover:opacity-80 transition">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M2.99994 5.97499C2.99994 5.40259 3.20265 4.93037 3.60805 4.55832C4.01345 4.18627 4.54049 4.00024 5.18913 4.00024C5.8262 4.00024 6.34163 4.1834 6.73546 4.54974C7.14086 4.92752 7.34357 5.41976 7.34357 6.0265C7.34357 6.576 7.14666 7.0339 6.75283 7.40024C6.34743 7.77802 5.81461 7.9669 5.15438 7.9669H5.137C4.49993 7.9669 3.9845 7.77802 3.59067 7.40024C3.19684 7.02246 2.99994 6.54737 2.99994 5.97499ZM3.22581 21.0002V9.52953H7.08295V21.0002H3.22581ZM9.22002 21.0002H13.0772V14.5952C13.0772 14.1945 13.1235 13.8854 13.2162 13.6679C13.3783 13.2787 13.6245 12.9495 13.9546 12.6805C14.2847 12.4115 14.6988 12.277 15.1968 12.277C16.4942 12.277 17.1428 13.1413 17.1428 14.8699V21.0002H20.9999V14.4235C20.9999 12.7292 20.5945 11.4442 19.7837 10.5684C18.9729 9.69266 17.9015 9.25478 16.5694 9.25478C15.0752 9.25478 13.9111 9.89013 13.0772 11.1608V11.1952H13.0598L13.0772 11.1608V9.52953H9.22002C9.24318 9.89585 9.25477 11.0349 9.25477 12.9467C9.25477 14.8585 9.24318 17.543 9.22002 21.0002Z"
+                                        fill="#BCC2C3" />
+                                </svg>
+                            </a>
+                            <a href="#" class="hover:opacity-80 transition">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M22 5.80003C21.2483 6.12612 20.4534 6.34169 19.64 6.44003C20.4982 5.92735 21.1413 5.12081 21.45 4.17003C20.6436 4.65009 19.7608 4.98832 18.84 5.17003C18.2245 4.5026 17.405 4.05832 16.5098 3.90688C15.6147 3.75543 14.6945 3.90538 13.8938 4.33322C13.093 4.76105 12.4569 5.44256 12.0852 6.27086C11.7135 7.09917 11.6273 8.02742 11.84 8.91003C10.2094 8.82755 8.61444 8.40298 7.15865 7.66389C5.70287 6.9248 4.41885 5.88772 3.39 4.62003C3.02914 5.25019 2.83952 5.96385 2.84 6.69003C2.83872 7.36441 3.00422 8.02864 3.32176 8.62359C3.63929 9.21854 4.09902 9.72574 4.66 10.1C4.00798 10.0823 3.36989 9.90733 2.8 9.59003V9.64003C2.80489 10.5849 3.13599 11.4991 3.73731 12.228C4.33864 12.9569 5.17326 13.4557 6.1 13.64C5.74326 13.7486 5.37287 13.8058 5 13.81C4.74189 13.807 4.48442 13.7836 4.23 13.74C4.49391 14.5528 5.00462 15.2632 5.69107 15.7722C6.37753 16.2812 7.20558 16.5636 8.06 16.58C6.6172 17.7153 4.83588 18.3349 3 18.34C2.66574 18.3411 2.33174 18.3211 2 18.28C3.87443 19.4903 6.05881 20.1327 8.29 20.13C9.82969 20.146 11.3571 19.855 12.7831 19.2741C14.2091 18.6932 15.505 17.8339 16.5952 16.7465C17.6854 15.6591 18.548 14.3654 19.1326 12.9409C19.7172 11.5164 20.012 9.98975 20 8.45003C20 8.28003 20 8.10003 20 7.92003C20.7847 7.33484 21.4615 6.61745 22 5.80003Z"
+                                        fill="#BCC2C3" />
+                                </svg>
+                            </a>
+                        </div>
+                        <p class="text-[#BCC2C3] text-sm">© <span id="year">2026</span> Growth. All rights
+                            reserved</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
 
     </section>
 
     <script src="script.js"></script>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
 </body>
 
 </html>
